@@ -16,7 +16,7 @@
   html,body{background:transparent}
   body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy)}
 
-  .app{position:relative;height:480px;overflow:hidden;background:var(--fondo);border-radius:14px;
+  .app{position:relative;height:500px;overflow:hidden;background:var(--fondo);border-radius:14px;
        padding:20px 16px 12px;display:flex;flex-direction:column;gap:10px}
   .app::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;
     background:linear-gradient(90deg,var(--sepia) 0 33.3%,var(--acento) 33.3% 66.6%,var(--amarillo) 66.6%)}
@@ -38,7 +38,7 @@
 
   /* Situación */
   .situacion{flex:0 0 auto;background:#fff;border:1.5px solid var(--linea);border-left:6px solid var(--acento);border-radius:12px;
-             padding:14px 16px;font-size:16.5px;line-height:1.45;min-height:84px;display:flex;align-items:center}
+             padding:12px 16px;font-size:16.5px;line-height:1.45;min-height:74px;display:flex;align-items:center}
 
   /* Opciones */
   .opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -61,6 +61,31 @@
   .devolucion.mal{background:var(--error-claro);border-color:var(--error)} .devolucion.mal b{color:var(--error)}
   .devolucion.pista{background:var(--oro-claro);border-color:var(--oro)} .devolucion.pista b{color:#8a6a00}
 
+
+  /* Resultado: devolución + mapa */
+  .resultado{flex:0 0 auto;display:grid;grid-template-columns:1fr 350px;gap:12px;align-items:stretch}
+  .resultado .devolucion{align-self:start}
+  .mapa{height:187px;border-radius:12px;overflow:hidden;background:#E4EFF4;border:1.5px solid var(--linea);animation:fundido .35s ease}
+  .mapa svg{display:block;width:100%;height:100%}
+  .mapa .pais{fill:#F3F6F7;stroke:#C5D3D9;stroke-width:.5}
+  .mapa .hl{fill:#E6F7F4;stroke:#5FBFB2;stroke-width:.8}
+  .mapa .hl2{fill:#FFF6D6;stroke:#C99A00;stroke-width:.8}
+  .mapa .fl{fill:none;stroke-width:2.6;stroke-linecap:round}
+  .mapa .fl-interna{stroke:var(--acento)} .mapa .fl-internacional{stroke:var(--oro)} .mapa .fl-no{stroke:var(--sepia)}
+  .mapa .fl.forzado{stroke-dasharray:6 4}
+  .punta-interna{fill:var(--acento)} .punta-internacional{fill:var(--oro)} .punta-no{fill:var(--sepia)}
+  .mapa .pin{fill:var(--navy);stroke:#fff;stroke-width:1.6}
+  .mapa .casa path{fill:#fff;stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .mapa .lab{font-size:10.5px;font-weight:700;fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .mapa .pais-lab{font-size:8.5px;font-weight:600;letter-spacing:.12em;fill:#6B8794;stroke:none}
+  .mapa .nota{font-size:10.5px;font-style:italic;font-weight:700;fill:var(--sepia)}
+  .mapa .nota.forz{fill:#8a6a00}
+  .mapa .agua{font-size:9px;font-style:italic;font-weight:500;fill:#6E98AA;stroke:none}
+  .mapa.anima .fl:not(.forzado){stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:trazo .9s ease forwards}
+  .mapa.anima .fl:nth-of-type(2){animation-delay:.35s}
+  @keyframes trazo{to{stroke-dashoffset:0}}
+  @media (max-width:900px){ .resultado{grid-template-columns:1fr 280px} .mapa{height:150px} .grupo{font-size:12px} }
+  @media (prefers-reduced-motion:reduce){.mapa,.mapa.anima .fl{animation:none !important;stroke-dashoffset:0 !important}}
   .espacio{flex:1}
   .pie{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:38px}
   .estado{flex:1;font-size:13.5px;color:var(--suave);line-height:1.3}
@@ -74,20 +99,21 @@
 
   /* Capa final */
   .capa{position:absolute;inset:0;background:rgba(29,51,67,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-        display:flex;align-items:center;justify-content:center;padding:14px;z-index:10;animation:fundido .3s ease}
+        display:flex;align-items:stretch;justify-content:center;padding:10px;z-index:10;animation:fundido .3s ease}
   @keyframes fundido{from{opacity:0}to{opacity:1}}
-  .final{background:rgba(255,255,255,.97);border-radius:16px;border-top:6px solid var(--amarillo);width:min(720px,100%);
-         max-height:100%;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .final{background:rgba(255,255,255,.98);border-radius:14px;border-top:6px solid var(--amarillo);width:100%;
+         height:100%;overflow:hidden;padding:12px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .grupos{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .final h2{font-size:18px;line-height:1.2}
   .final .sub{font-size:13.5px;color:var(--suave);margin-top:2px}
-  .grupo{border-left:4px solid;border-radius:8px;padding:7px 11px;font-size:13px;line-height:1.38;color:#2E4655}
+  .grupo{border-left:4px solid;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.36;color:#2E4655;overflow:hidden}
   .grupo b{display:block;font-size:14px;color:var(--navy)}
-  .grupo ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:3px}
-  .grupo i{font-style:normal;font-weight:700;color:var(--navy)}
+  .grupo ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+  .grupo i{font-style:normal;font-weight:700;color:var(--navy);display:block}
   .grupo.interna{border-color:var(--acento);background:#E3EFF5}
   .grupo.internacional{border-color:var(--oro);background:var(--oro-claro)}
   .grupo.no{border-color:var(--sepia);background:var(--sepia-claro)}
-  .cierre{background:var(--turq-claro);border-left:4px solid var(--turquesa);border-radius:9px;padding:9px 12px;font-size:13.5px;line-height:1.42}
+  .cierre{flex:0 0 auto;background:var(--turq-claro);border-left:4px solid var(--turquesa);border-radius:9px;padding:8px 12px;font-size:13px;line-height:1.4}
   .cierre b{color:var(--acento)}
   .final .acciones{display:flex;justify-content:center;gap:10px}
 
@@ -97,6 +123,8 @@
     .situacion{font-size:14px;padding:10px 12px;min-height:70px}
     .opciones{gap:6px} .op{font-size:12px;padding:9px 6px}
     .devolucion{font-size:12.5px;padding:8px 10px}
+    .resultado{grid-template-columns:1fr 150px;gap:8px} .mapa{height:110px}
+    .grupos{grid-template-columns:1fr;overflow:auto}
     .estado{font-size:12px} .btn{padding:8px 13px;font-size:13px}
   }
 </style>
@@ -119,7 +147,10 @@
     <button class="op no" data-r="no">No es una migración</button>
   </div>
 
-  <div class="devolucion" id="devolucion" role="status" hidden></div>
+  <div class="resultado" id="resultado" hidden>
+    <div class="devolucion" id="devolucion" role="status" hidden></div>
+    <div class="mapa" id="mapa" role="img" hidden></div>
+  </div>
   <div class="espacio"></div>
 
   <div class="pie">
@@ -130,9 +161,11 @@
   <div class="capa" id="capa" hidden>
     <div class="final" role="dialog" aria-modal="true" aria-labelledby="finTit">
       <div><h2 id="finTit">Así se clasifican las situaciones</h2><div class="sub" id="finSub"></div></div>
-      <div class="grupo interna"><b>Migración interna</b><ul id="g-interna"></ul></div>
-      <div class="grupo internacional"><b>Migración internacional</b><ul id="g-internacional"></ul></div>
-      <div class="grupo no"><b>No es una migración</b><ul id="g-no"></ul></div>
+      <div class="grupos">
+        <div class="grupo interna"><b>Migración interna</b><ul id="g-interna"></ul></div>
+        <div class="grupo internacional"><b>Migración internacional</b><ul id="g-internacional"></ul></div>
+        <div class="grupo no"><b>No es una migración</b><ul id="g-no"></ul></div>
+      </div>
       <div class="cierre"><b>Para conversar entre todos.</b> Las migraciones implican cambios del lugar de residencia: son internas dentro de un país e internacionales de un país a otro. Pero no todas se realizan de la misma manera. ¿Qué diferencia existe entre decidir trasladarse a otro país y ser obligado a hacerlo?</div>
       <div class="acciones">
         <button class="btn sec" id="btnCerrar">Volver</button>
@@ -159,6 +192,18 @@ const SITUACIONES = [
 const NOMBRE = { interna:"Migración interna", internacional:"Migración internacional", no:"No es una migración" };
 const PISTA = "Vuelvan a leer la situación: ¿la persona cambia su lugar de residencia? Si lo cambia, ¿es dentro del mismo país o de un país a otro?";
 const $ = id => document.getElementById(id);
+const MAPAS = ["<path class=\"pais\" d=\"M219,130L217,133L215,135L213,138L212,140L205,143L203,142L201,141L198,141L194,142L191,141L187,140L184,137L181,137L179,138L177,136L175,134L173,131L173,127L174,124L176,122L176,119L175,116L176,114L175,112L176,110L177,108L177,105L178,102L179,100L179,97L180,94L181,92L183,93L185,91L188,91L191,95L193,96L195,98L195,101L197,100L199,99L201,101L202,103L205,105L208,105L209,107L211,109L213,110L215,111L216,113L217,115L219,117L221,118L220,120L218,122L217,127L218,129Z\"/><path class=\"pais\" d=\"M178,-2L179,0L178,2L178,5L178,8L177,10L179,11L182,12L185,12L188,12L190,11L193,12L196,13L197,15L198,17L198,20L199,22L199,25L200,27L201,29L204,29L206,28L209,28L211,30L210,34L209,38L209,41L208,43L207,49L207,52L206,54L205,56L203,58L201,59L199,61L198,63L195,62L193,63L192,65L190,64L187,64L183,64L179,62L176,62L172,62L172,59L174,58L175,56L175,53L176,51L178,50L179,47L180,45L181,43L179,41L177,40L175,39L173,38L170,37L166,35L164,33L160,30L158,29L154,29L151,28L149,26L146,24L144,22L142,20L140,18L139,16L138,14L136,13L135,11L137,7L138,4L139,1L139,-2L178,-2Z\"/><path class=\"pais\" d=\"M82,-2L84,1L85,3L85,6L86,8L87,10L87,13L88,16L89,18L93,18L96,19L95,22L94,26L93,29L91,30L88,32L85,33L83,35L82,37L83,39L82,41L82,44L82,47L83,50L82,52L83,56L84,58L83,60L81,61L79,62L78,64L77,67L76,69L74,71L72,74L71,76L71,80L69,82L69,85L70,88L69,90L70,92L69,94L67,95L66,99L65,102L64,104L64,107L65,109L67,110L66,112L67,114L67,118L68,120L68,123L69,125L71,126L70,128L70,132L70,135L68,136L67,139L66,141L65,145L64,147L65,149L66,152L65,154L64,156L62,158L60,160L59,162L41,162L42,160L44,154L46,152L45,150L46,148L47,146L49,144L50,139L51,137L51,134L52,131L54,129L54,126L53,123L55,121L56,118L56,115L55,113L55,109L55,106L54,102L54,98L54,93L56,91L57,89L57,86L57,83L55,79L56,77L58,75L59,70L59,67L60,65L61,62L62,59L63,55L63,52L63,49L63,45L65,43L64,37L64,33L64,29L65,27L64,24L64,21L65,19L67,15L67,12L67,9L68,6L68,3L67,-2L82,-2Z\"/><path class=\"pais\" d=\"M302,19L297,20L298,22L295,23L292,25L290,26L288,27L285,27L279,30L277,32L275,34L271,37L269,39L267,40L265,43L263,42L262,44L260,43L262,44L262,47L261,51L261,54L262,58L262,61L261,65L262,68L261,70L261,73L260,75L258,76L256,78L254,80L251,83L249,88L246,94L243,99L242,101L241,103L239,105L236,108L233,110L231,112L230,109L232,110L234,109L236,106L238,105L239,103L240,101L241,99L243,97L243,94L240,94L238,92L237,90L238,92L239,94L237,96L237,99L236,101L234,103L232,104L231,106L230,108L229,110L230,112L229,114L228,116L226,120L225,123L223,126L219,130L217,129L217,123L219,121L221,119L219,117L217,115L216,113L215,111L213,110L211,109L209,107L208,105L205,105L204,103L202,102L200,100L198,99L197,101L195,100L194,97L191,95L189,92L187,91L184,93L181,93L182,90L183,88L185,87L187,86L188,84L189,82L191,81L192,78L194,76L195,74L197,73L199,71L201,69L203,68L205,66L207,65L209,64L211,63L213,62L215,60L216,58L215,56L216,54L216,51L215,49L214,47L213,45L211,44L209,45L208,43L209,41L209,38L210,34L211,32L210,29L208,28L205,29L202,29L200,28L199,26L199,23L199,20L198,18L198,15L197,13L195,12L192,11L189,12L186,12L183,12L181,11L178,11L177,9L178,7L178,4L179,1L178,-1L302,-2ZM263,67L262,65L263,63L263,66Z\"/><path class=\"pais\" d=\"M139,-2L139,1L138,4L137,7L136,10L135,12L134,10L130,10L126,10L123,10L122,13L121,16L120,18L119,15L118,13L117,11L114,11L110,11L107,11L104,9L102,10L100,11L98,12L96,15L95,17L93,18L90,18L88,17L88,14L87,12L86,10L86,7L85,4L84,1L83,-1L139,-2Z\"/><path class=\"pais hl\" d=\"M59,162L60,160L62,159L63,157L65,156L65,153L65,150L65,147L66,143L66,140L68,138L69,135L70,133L70,130L70,127L71,125L68,124L69,121L67,118L67,114L66,112L67,110L65,109L64,107L64,104L65,102L66,100L67,97L67,94L70,93L69,91L70,89L69,85L69,82L71,80L71,77L72,75L73,72L75,70L77,68L78,65L79,62L80,60L82,61L84,59L83,56L82,54L83,51L82,47L82,44L82,41L83,39L82,37L83,35L85,33L87,32L91,30L93,29L94,26L95,22L96,19L94,18L95,16L98,14L99,12L102,11L103,8L106,10L108,11L113,11L116,11L118,12L119,14L120,17L121,14L123,10L126,10L130,10L133,10L135,12L138,14L139,16L140,18L142,20L144,22L146,24L148,25L150,27L154,29L157,29L160,30L163,32L165,34L170,37L172,38L174,39L177,40L179,41L181,43L180,45L179,47L178,49L176,51L175,53L175,56L174,58L172,59L171,61L176,62L179,62L183,64L186,64L189,64L191,65L193,63L195,62L197,63L199,62L200,60L202,59L204,57L206,56L207,52L207,49L208,45L211,45L213,46L215,49L216,51L216,54L215,56L216,58L215,60L213,62L211,63L209,64L207,65L205,66L203,67L201,69L199,71L197,72L196,74L194,76L192,78L191,80L189,82L188,84L187,86L185,87L183,88L182,90L181,92L180,94L178,96L179,99L178,101L177,104L177,107L176,109L175,112L176,114L175,116L175,121L174,123L173,125L172,129L173,131L173,135L173,138L174,140L179,142L181,144L183,145L184,147L185,149L183,151L183,155L185,158L188,158L189,162L59,162Z\"/><path class=\"fl fl-interna \" d=\"M110.3,37.1 Q121.6,100.7 173.6,139\" marker-end=\"url(#pt-interna)\"/><circle class=\"pin \" cx=\"110.3\" cy=\"37.1\" r=\"3.6\"/><circle class=\"pin \" cx=\"173.6\" cy=\"139\" r=\"3.6\"/><g class=\"casa\" transform=\"translate(173.6,127)\"><path d=\"M-6,1 L0,-5 L6,1 M-4.5,0 V6 H4.5 V0\"/></g><text class=\"lab \" x=\"104.3\" y=\"32.1\" text-anchor=\"end\">Salta</text><text class=\"lab \" x=\"181.6\" y=\"151.0\" text-anchor=\"start\">Buenos Aires</text><text class=\"lab pais-lab\" x=\"100.5\" y=\"121.6\" text-anchor=\"middle\">ARGENTINA</text>", "<path class=\"pais\" d=\"M191,124L190,127L188,130L186,133L184,134L178,137L175,137L171,135L169,136L167,137L164,136L160,134L157,132L154,132L151,132L150,130L148,128L146,126L146,122L147,119L149,117L149,114L148,111L149,109L148,107L149,105L150,103L150,100L151,97L151,94L152,92L151,90L153,89L154,87L156,88L158,86L161,87L164,89L166,91L168,93L168,96L170,95L172,94L174,96L175,98L178,99L181,100L182,102L184,104L186,105L188,106L189,108L190,111L192,112L194,113L192,115L190,117L190,122L191,124Z\"/><path class=\"pais hl2\" d=\"M151,-2L150,0L151,2L150,5L152,6L154,7L157,7L160,7L163,7L166,7L168,8L170,9L171,11L171,14L172,16L172,19L173,21L173,24L176,24L179,23L182,23L184,25L183,27L182,33L182,36L180,38L180,44L180,47L179,49L178,51L176,53L174,54L172,55L171,58L168,57L166,58L165,60L163,59L160,59L155,58L152,57L148,57L145,57L144,55L146,54L147,52L148,50L148,47L149,45L151,44L152,42L153,40L154,38L152,35L149,34L146,33L143,32L139,30L137,28L133,25L131,24L128,24L125,23L123,22L121,20L119,19L117,17L115,15L114,13L112,11L111,9L109,8L109,5L110,2L111,-1L151,-2Z\"/><path class=\"pais\" d=\"M59,-2L59,1L60,5L61,7L61,10L61,13L64,13L68,13L69,15L67,21L66,24L64,25L61,27L58,28L57,30L55,32L56,34L57,36L55,38L56,41L57,45L56,47L55,49L56,51L58,53L57,55L55,56L53,55L52,58L51,60L50,62L49,64L48,66L46,68L45,70L44,75L42,77L43,80L43,83L43,86L42,89L40,92L39,94L38,96L37,98L37,101L38,104L40,105L39,107L40,109L41,111L41,114L42,116L42,119L44,120L44,123L44,126L44,129L42,130L41,132L40,134L39,137L38,140L38,143L39,145L39,148L38,150L36,152L34,154L33,156L32,158L32,161L14,162L14,159L15,157L16,155L17,153L18,149L19,146L20,143L21,140L23,139L24,134L25,130L25,127L26,125L28,123L27,121L27,117L29,113L30,110L29,108L29,104L28,100L28,97L27,93L28,88L30,86L31,81L30,78L29,76L29,73L31,71L32,68L32,65L33,62L34,60L34,57L35,54L36,50L37,47L37,44L36,42L37,40L38,38L37,32L38,28L38,24L39,21L38,19L37,17L38,15L39,13L40,10L40,7L41,5L41,1L42,-1L59,-2Z\"/><path class=\"pais\" d=\"M302,0L302,5L297,7L294,10L293,13L288,14L285,14L284,12L282,13L281,15L278,15L276,16L278,15L275,14L272,15L269,16L270,18L267,18L265,20L263,21L261,22L258,22L252,25L250,27L247,29L243,32L241,34L240,36L238,38L236,37L235,39L233,38L235,39L235,42L234,46L233,48L234,50L234,53L235,55L234,57L234,60L234,65L233,67L232,69L230,71L228,73L226,75L224,78L221,83L219,89L216,94L215,96L213,98L211,100L209,102L206,105L203,107L203,104L206,103L209,101L211,99L211,96L213,95L215,93L215,89L217,88L213,89L212,87L211,85L210,87L211,89L210,91L209,93L208,95L206,98L204,99L203,102L202,104L202,107L201,109L199,115L198,118L196,121L191,124L190,122L190,118L191,116L193,114L192,112L190,111L189,109L188,107L187,105L184,104L182,102L181,100L178,99L176,98L174,97L173,95L171,94L169,96L168,93L166,91L164,89L161,87L159,86L157,87L154,87L155,85L156,83L158,82L160,81L161,79L162,77L164,75L165,73L167,71L168,69L170,68L172,65L174,64L176,63L178,61L179,59L182,59L184,58L186,57L187,55L188,53L188,49L189,47L188,45L187,42L186,40L184,39L182,40L180,38L182,36L182,33L183,29L183,26L182,23L180,22L178,24L175,24L173,23L172,21L172,18L172,15L171,13L170,10L169,8L166,8L164,6L162,7L159,7L156,7L153,6L150,6L151,4L151,1L151,-2L302,-2Z\"/><path class=\"pais\" d=\"M111,-2L110,2L109,5L108,7L107,5L103,5L99,5L96,6L95,8L94,10L93,13L92,10L91,7L89,6L83,6L80,6L78,4L76,3L75,5L73,7L71,8L69,10L68,12L66,13L63,13L61,12L61,8L60,5L59,3L59,-1L111,-2Z\"/><path class=\"pais hl\" d=\"M32,162L32,159L33,156L34,154L36,153L37,151L39,150L39,146L38,143L37,141L39,139L40,136L41,133L42,131L44,130L44,126L43,124L44,121L43,119L42,117L41,114L41,111L40,109L39,107L40,105L38,104L37,101L37,98L38,96L40,95L40,92L41,90L43,88L44,86L43,83L43,80L42,78L43,76L45,72L46,68L47,66L49,64L50,62L51,60L52,58L53,56L55,55L57,54L56,51L55,49L56,47L57,45L56,41L55,39L56,36L56,33L56,30L58,29L60,27L64,25L66,24L67,21L69,17L68,13L69,11L71,9L72,7L74,6L76,4L80,5L83,6L87,6L90,7L92,8L93,12L94,10L95,8L96,6L98,5L103,5L107,5L108,7L111,9L112,11L114,13L115,15L117,17L119,18L121,20L123,22L125,23L128,24L131,24L133,25L136,27L138,29L143,32L145,33L147,34L150,35L153,37L154,39L152,41L151,43L150,45L149,47L148,49L148,52L146,53L145,55L148,57L152,57L155,58L158,59L161,59L164,60L166,58L168,57L170,58L172,57L173,55L175,54L177,52L179,49L180,47L180,44L180,40L183,40L186,40L187,42L188,45L189,47L188,49L188,52L187,55L186,57L184,58L182,59L179,60L177,62L175,63L173,65L170,66L171,68L169,69L167,71L165,73L164,75L162,76L161,79L160,81L158,82L156,83L155,85L153,87L151,90L152,92L151,94L151,97L150,99L150,102L149,104L148,107L149,109L148,111L148,116L146,117L145,123L146,126L146,129L146,132L147,134L152,137L154,138L156,140L157,142L156,146L156,149L158,152L160,153L162,154L162,157L161,160L160,162L32,162Z\"/><path class=\"fl fl-internacional \" d=\"M153.8,36.7 Q174.4,86.9 146.6,133.5\" marker-end=\"url(#pt-internacional)\"/><circle class=\"pin \" cx=\"153.8\" cy=\"36.7\" r=\"3.6\"/><circle class=\"pin \" cx=\"146.6\" cy=\"133.5\" r=\"3.6\"/><g class=\"casa\" transform=\"translate(146.6,121.5)\"><path d=\"M-6,1 L0,-5 L6,1 M-4.5,0 V6 H4.5 V0\"/></g><text class=\"lab \" x=\"160.8\" y=\"32.7\" text-anchor=\"start\">Paraguay</text><text class=\"lab \" x=\"138.6\" y=\"145.5\" text-anchor=\"end\">Buenos Aires</text><text class=\"lab pais-lab\" x=\"82.8\" y=\"95.1\" text-anchor=\"middle\">ARGENTINA</text>", "<path class=\"pais hl2\" d=\"M302,73L298,78L293,77L288,81L261,94L251,91L244,91L237,86L222,84L213,86L200,92L196,92L193,92L186,89L182,84L162,78L146,64L128,64L113,66L111,64L109,60L106,55L94,43L84,31L82,19L84,7L85,-2L302,-2Z\"/><path class=\"pais hl\" d=\"M80,-2L77,16L78,21L81,30L83,36L84,40L85,48L83,52L81,53L78,55L81,64L83,69L90,78L116,91L127,99L140,109L146,120L147,129L137,143L136,154L138,162L-2,162L-2,-2Z\"/><path class=\"fl fl-no \" d=\"M85.3,73.2 Q134.9,121.7 197.5,91.7\" marker-end=\"url(#pt-no)\"/><path class=\"fl fl-no \" d=\"M197.5,91.7 Q147.9,43.2 85.3,73.2\" marker-end=\"url(#pt-no)\"/><circle class=\"pin \" cx=\"85.3\" cy=\"73.2\" r=\"3.6\"/><circle class=\"pin \" cx=\"197.5\" cy=\"91.7\" r=\"3.6\"/><g class=\"casa\" transform=\"translate(85.3,61.2)\"><path d=\"M-6,1 L0,-5 L6,1 M-4.5,0 V6 H4.5 V0\"/></g><text class=\"lab \" x=\"77.3\" y=\"87.2\" text-anchor=\"end\">Buenos Aires</text><text class=\"lab \" x=\"205.5\" y=\"103.7\" text-anchor=\"start\">Uruguay</text><text class=\"lab nota\" x=\"150.0\" y=\"14.0\" text-anchor=\"middle\">ida y vuelta</text>", "<path class=\"pais\" d=\"M302,51L295,52L287,45L281,32L270,13L255,-2L302,-2Z\"/><path class=\"pais hl\" d=\"M183,-2L181,1L174,3L164,10L175,47L184,64L210,99L302,145L302,162L-2,162L-2,-2Z\"/><path class=\"fl fl-no \" d=\"M114.3,91.3 Q156.3,108.7 191.4,79.8\" marker-end=\"url(#pt-no)\"/><path class=\"fl fl-no \" d=\"M191.4,79.8 Q149.4,62.4 114.3,91.3\" marker-end=\"url(#pt-no)\"/><circle class=\"pin \" cx=\"114.3\" cy=\"91.3\" r=\"3.6\"/><circle class=\"pin \" cx=\"191.4\" cy=\"79.8\" r=\"3.6\"/><g class=\"casa\" transform=\"translate(114.3,79.3)\"><path d=\"M-6,1 L0,-5 L6,1 M-4.5,0 V6 H4.5 V0\"/></g><text class=\"lab \" x=\"114.3\" y=\"109.3\" text-anchor=\"middle\">Moreno</text><text class=\"lab \" x=\"191.4\" y=\"97.8\" text-anchor=\"middle\">Ciudad</text><text class=\"lab nota\" x=\"150.0\" y=\"14.0\" text-anchor=\"middle\">todos los días</text><text class=\"lab agua\" x=\"234.7\" y=\"38.7\" text-anchor=\"middle\">Río de la Plata</text>", "<path class=\"pais\" d=\"M302,48L301,44L299,43L298,41L298,37L300,36L301,34L302,48Z\"/><path class=\"pais hl\" d=\"M0,162L1,160L0,155L1,151L2,148L3,143L3,140L5,137L5,134L6,131L6,128L4,121L6,117L6,114L7,111L9,108L11,106L11,103L11,98L14,96L15,93L17,89L21,90L22,93L24,90L27,90L33,96L39,99L42,100L39,107L42,107L46,108L48,107L51,105L51,102L53,101L54,103L54,106L51,108L46,112L42,117L42,120L41,123L41,127L40,130L43,135L45,139L42,145L38,147L32,148L28,148L29,150L28,153L29,155L27,156L24,157L21,155L21,160L23,161L25,162L0,162Z\"/><path class=\"pais\" d=\"M-2,137L0,130L2,125L1,119L2,117L1,112L3,108L4,102L5,95L6,88L5,83L5,79L7,76L9,78L9,81L10,85L11,88L12,93L14,92L14,96L11,98L11,103L10,105L9,108L7,111L6,114L6,117L4,121L6,127L6,131L5,134L5,137L3,140L3,143L3,147L1,151L0,155L1,160L0,162Z\"/><path class=\"pais\" d=\"M302,48L297,48L295,51L296,56L295,59L298,60L299,63L296,61L292,60L290,59L287,57L283,57L281,56L278,56L277,53L276,50L276,47L272,45L269,45L268,47L265,47L262,46L261,43L260,41L251,41L248,42L248,39L250,38L252,37L254,38L256,36L258,35L259,32L260,29L261,27L263,26L264,24L264,21L264,18L266,15L266,11L269,9L271,10L273,11L278,12L279,10L284,9L286,8L289,8L291,9L294,11L298,11L302,13L302,19L300,21L299,24L299,28L298,30L297,32L298,37L299,40L299,43L301,44L302,48Z\"/><path class=\"pais\" d=\"M267,-2L265,0L261,1L259,2L257,1L256,-1L267,-2Z\"/><path class=\"pais\" d=\"M297,113L294,112L293,114L291,116L293,118L295,117L297,116L298,114ZM302,104L302,117L300,120L297,124L295,126L293,127L289,129L286,129L284,130L281,129L279,130L275,131L273,132L271,133L268,132L266,130L265,128L264,125L265,122L263,119L262,116L260,111L263,112L266,113L270,111L270,99L273,102L273,106L275,105L277,104L279,101L282,101L285,102L287,101L288,99L290,98L292,95L294,93L298,90L301,91L302,104Z\"/><path class=\"pais\" d=\"M297,113L297,116L295,117L293,118L291,116L293,114L294,112Z\"/><path class=\"pais\" d=\"M42,117L47,119L51,121L54,123L55,126L55,129L54,131L50,133L46,133L44,132L40,130L40,127L41,123L42,120Z\"/><path class=\"pais\" d=\"M-2,39L1,37L4,36L8,28L7,25L6,22L8,21L6,20L12,19L15,20L17,21L20,20L23,19L25,17L23,16L22,14L21,12L24,12L26,13L29,11L32,10L34,9L36,11L35,16L36,18L38,20L40,19L43,18L47,18L50,16L53,17L55,18L57,16L58,14L60,11L62,13L63,18L65,19L63,23L69,24L69,27L71,25L75,26L80,28L81,30L84,31L90,32L94,32L99,35L102,38L105,39L108,40L109,43L110,45L108,50L107,52L103,56L101,60L99,62L97,65L97,70L97,75L96,77L95,82L92,87L91,90L89,91L88,93L85,93L80,94L78,96L75,97L72,99L69,102L69,105L69,110L68,112L66,114L63,120L60,122L58,124L57,127L55,129L54,127L54,123L51,121L48,119L44,117L46,112L50,109L54,106L54,103L53,101L51,102L52,100L52,96L49,96L48,92L46,90L44,91L41,90L42,86L41,84L42,80L43,78L42,76L40,75L40,72L35,72L34,69L35,67L34,65L32,64L29,63L27,62L23,61L19,58L20,56L20,52L16,53L14,54L12,55L9,56L6,57L4,56L4,52L2,53L-1,53L-2,39Z\"/><path class=\"pais\" d=\"M7,56L11,56L14,54L16,53L20,52L19,55L19,58L23,61L26,61L29,63L32,64L34,65L35,67L34,69L35,72L40,72L40,75L42,76L43,78L42,80L41,82L42,84L38,82L35,82L30,83L29,85L27,91L24,90L22,93L21,90L17,89L14,92L12,93L11,88L10,85L10,82L9,78L7,76L9,73L8,70L9,67L9,64L10,61Z\"/><path class=\"pais\" d=\"M-2,52L2,53L4,52L4,56L6,57L10,61L9,64L9,67L8,69L9,73L7,76L6,78L2,77L-2,74L-2,52ZM-2,31L1,30L6,32L4,35L6,36L3,37L-2,39L-2,31Z\"/><path class=\"pais\" d=\"M-2,-2L-1,0L0,3L4,3L8,6L11,5L14,6L13,8L12,10L13,12L14,14L12,15L14,17L15,20L13,18L6,19L8,21L6,22L7,25L8,27L6,36L4,35L6,32L3,30L-1,31L-2,-2Z\"/><path class=\"pais\" d=\"M33,-2L36,-1L34,1L32,4L31,6L33,8L32,10L29,11L27,12L24,12L22,11L22,14L23,16L25,17L23,18L22,20L19,21L15,20L14,17L12,15L14,14L13,12L12,10L13,8L14,6L11,5L8,6L6,3L0,3L-1,1L-2,-2L33,-2Z\"/><path class=\"pais\" d=\"M45,18L42,19L40,20L36,18L35,16L36,13L35,10L33,8L31,6L32,4L34,3L36,-1L38,0L40,2L41,4L43,5L43,9L41,12L42,14L44,15Z\"/><path class=\"pais\" d=\"M51,17L48,17L45,18L44,15L42,14L41,12L42,10L44,6L47,7L50,6L53,7L52,9L53,13L52,16Z\"/><path class=\"pais\" d=\"M60,11L58,14L57,16L55,18L53,17L52,14L52,11L53,7L56,8L59,10Z\"/><path class=\"pais\" d=\"M302,90L298,90L296,89L294,88L293,86L289,81L287,79L286,77L289,77L293,75L295,73L297,71L299,70L301,71L302,90Z\"/><path class=\"pais\" d=\"M298,90L294,93L292,95L291,97L288,99L287,101L285,102L282,101L280,100L278,103L275,105L273,106L273,102L271,99L270,90L273,89L273,78L280,77L283,77L286,76L287,79L289,81L292,85L294,88L296,89Z\"/><path class=\"pais\" d=\"M270,99L270,111L268,113L264,112L262,111L258,109L257,106L256,103L255,101L254,96L254,92L253,89L251,86L249,83L246,78L246,75L249,74L253,76L265,75L268,77L275,77L280,76L282,75L286,76L284,77L281,78L275,78L273,89L270,90Z\"/><path class=\"pais\" d=\"M220,-2L220,5L217,6L217,3L217,-2L220,-2Z\"/><path class=\"pais\" d=\"M249,-2L247,1L246,3L244,4L242,3L240,5L238,7L237,10L234,11L231,11L228,9L227,7L224,5L220,5L220,0L249,-2Z\"/><path class=\"pais\" d=\"M256,-2L257,1L255,5L254,8L256,11L257,14L259,16L259,19L256,18L254,17L250,17L246,17L240,17L241,15L239,13L237,11L238,7L239,5L242,3L244,4L246,3L247,1L248,-1L256,-2Z\"/><path class=\"pais\" d=\"M217,-2L217,3L217,6L214,5L213,3L214,-1L217,-2Z\"/><path class=\"pais\" d=\"M213,-2L213,2L214,5L210,8L206,10L203,9L202,5L203,2L204,-1L213,-2Z\"/><path class=\"pais\" d=\"M204,-2L203,2L202,5L204,8L202,9L200,8L195,9L193,10L190,11L189,8L188,6L186,5L187,3L188,0L189,-2L204,-2Z\"/><path class=\"pais\" d=\"M189,-2L187,-1L186,1L184,0L183,-2L181,-1L189,-2Z\"/><path class=\"pais\" d=\"M187,1L186,5L188,6L190,7L189,11L185,9L183,7L180,6L178,4L179,2L180,0L182,-1L184,0L185,2Z\"/><path class=\"pais\" d=\"M181,-2L180,0L179,2L178,4L175,2L173,0L181,-2Z\"/><path class=\"pais\" d=\"M282,-2L284,-1L286,1L288,3L290,6L292,7L291,9L289,8L286,8L284,9L280,10L278,12L275,11L271,10L269,9L267,10L266,13L262,13L260,14L259,17L258,15L256,12L254,10L255,5L257,2L260,1L265,0L267,-2L282,-2Z\"/><path class=\"pais\" d=\"M266,13L265,17L264,21L264,24L263,26L261,27L260,29L259,32L258,35L256,36L255,38L253,37L251,38L249,37L247,38L244,35L247,34L246,32L249,31L253,31L254,28L254,25L252,24L254,20L251,20L250,18L254,17L256,18L259,19L260,14L262,13Z\"/><path class=\"pais\" d=\"M245,17L248,17L250,18L251,20L254,20L252,24L254,25L254,28L253,31L250,31L249,29L247,31L247,34L244,35L241,32L239,30L238,27L239,23L240,21L245,21Z\"/><path class=\"pais\" d=\"M240,17L245,17L245,21L241,20Z\"/><path class=\"pais\" d=\"M302,67L301,70L297,71L295,73L293,75L291,77L286,77L284,75L280,76L278,74L276,72L276,62L282,62L283,60L282,58L283,56L285,57L288,59L292,58L295,60L297,63L299,60L296,59L296,56L296,52L296,49L301,48L302,67Z\"/><path class=\"pais\" d=\"M302,71L301,68L302,71Z\"/><path class=\"pais\" d=\"M248,42L250,41L260,41L261,43L262,46L265,47L268,47L269,45L271,44L276,45L276,48L276,52L277,56L281,56L282,58L283,60L282,62L276,62L276,72L278,74L280,76L275,77L268,77L265,75L254,75L251,74L248,75L246,73L247,68L249,64L251,61L252,59L252,55L250,52L251,49L250,46L249,44L248,42Z\"/><path class=\"pais\" d=\"M302,34L300,36L298,37L298,33L300,31L302,32Z\"/><path class=\"pais\" d=\"M41,84L42,86L41,90L44,91L46,90L48,91L48,95L50,96L52,98L51,102L51,105L48,107L46,108L42,107L39,107L42,102L39,99L35,96L27,91L29,87L30,83L35,82L38,82L41,83Z\"/><path class=\"pais\" d=\"M302,27L299,28L299,25L300,22L301,19L302,27Z\"/><path class=\"pais\" d=\"M302,30L300,31L297,32L298,30L299,28L301,27L302,30Z\"/><path class=\"pais\" d=\"M302,13L300,11L296,11L292,8L290,6L289,4L286,2L284,-1L282,-2L302,-2Z\"/><path class=\"fl fl-internacional forzado\" d=\"M248.5,45.7 Q159.9,126.5 40.1,132.2\" marker-end=\"url(#pt-internacional)\"/><circle class=\"pin \" cx=\"248.5\" cy=\"45.7\" r=\"3.6\"/><circle class=\"pin \" cx=\"40.1\" cy=\"132.2\" r=\"3.6\"/><text class=\"lab \" x=\"252.5\" y=\"37.7\" text-anchor=\"start\">África</text><text class=\"lab \" x=\"40.1\" y=\"145.2\" text-anchor=\"middle\">Buenos Aires</text><text class=\"lab agua\" x=\"147.1\" y=\"83.7\" text-anchor=\"middle\">Océano Atlántico</text><text class=\"lab nota forz\" x=\"152.9\" y=\"106.1\" text-anchor=\"middle\">traslado forzado</text>"];
+const MAPA_ALT = ["Mapa: flecha de Salta a Buenos Aires, dentro de Argentina.", "Mapa: flecha de Paraguay a Buenos Aires, de un país a otro.", "Mapa: flechas de ida y vuelta entre Buenos Aires y Uruguay; la casa sigue en Buenos Aires.", "Mapa: flechas de ida y vuelta entre Moreno y la Ciudad, todos los días; la casa sigue en Moreno.", "Mapa: flecha punteada desde África hasta Buenos Aires, a través del océano Atlántico: traslado forzado."];
+const DEFS = '<defs>' + ["interna","internacional","no"].map(t =>
+  '<marker id="pt-'+t+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="punta-'+t+'"/></marker>').join("") + '</defs>';
+function verMapa(k){
+  const m = $("mapa");
+  m.innerHTML = '<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS + MAPAS[k] + '</svg>';
+  m.setAttribute("aria-label", MAPA_ALT[k]);
+  m.querySelectorAll(".fl").forEach(p => { try { p.style.setProperty("--l", Math.ceil(p.getTotalLength())); } catch(e){} });
+  m.classList.remove("anima"); void m.offsetWidth; m.classList.add("anima");
+  m.hidden = false;
+}
 
 /* Sonidos generados (sin archivos) */
 let audio = null, conSonido = true;
@@ -201,6 +246,8 @@ function mostrar(){
   $("situacion").textContent = s.t;
   ops.forEach(o => { o.disabled = false; o.className = "op " + o.dataset.r; });
   $("devolucion").hidden = true;
+  $("mapa").hidden = true; $("mapa").innerHTML = "";
+  $("resultado").hidden = true;
   $("btnSiguiente").hidden = true;
   $("estado").textContent = "Elijan una opción.";
 }
@@ -231,6 +278,7 @@ function responder(o){
     resultados[i] = false;
   }
   dev.hidden = false;
+  $("resultado").hidden = false;
 }
 
 function marcarFin(o, ok){
@@ -243,6 +291,7 @@ function marcarFin(o, ok){
   if (!ok) o.classList.add("elegida-mal");
   // el punto se pinta verde si la respuesta final es correcta, rojo si no
   $("puntos").children[i].className = "punto " + (ok ? "bien" : "mal");
+  verMapa(i);
   const ultima = i === SITUACIONES.length - 1;
   $("btnSiguiente").textContent = ultima ? "Ver resumen" : "Siguiente";
   $("btnSiguiente").className = ultima ? "btn am" : "btn";
