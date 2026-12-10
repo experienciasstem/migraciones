@@ -18,16 +18,16 @@
     background:linear-gradient(90deg,#66727B 0 33.3%,var(--acento) 33.3% 66.6%,var(--amarillo) 66.6%)}
   .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
   h1{font-size:clamp(22px,2.4vw,28px);font-weight:800}
-  .ayuda{font-size:clamp(15px,1.55vw,18px);color:var(--suave)}
+  .ayuda{font-size:clamp(16px,1.6vw,19px);color:var(--suave)}
   .ayuda b{color:var(--acento)}
-  .fila{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fila{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.3vw,14px)}
   .carta{position:relative;border:none;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;
          perspective:1400px;min-height:0;border-radius:16px}
   .carta:focus-visible{outline:4px solid var(--turquesa);outline-offset:3px}
   .giro{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
   .carta[aria-pressed="true"] .giro{transform:rotateY(180deg)}
   .cara{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-        display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px;overflow:hidden}
+        display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.6vw,16px) clamp(12px,1.7vw,18px) 14px;overflow:hidden}
   .frente{background:#fff;border:2px solid var(--linea);box-shadow:0 3px 10px rgba(29,51,67,.08)}
   .carta:hover .frente{border-color:var(--acento)}
   .dorso{transform:rotateY(180deg);background:var(--navy);color:#fff;
@@ -37,7 +37,7 @@
        display:grid;place-items:center;font-weight:800;font-size:20px}
   .verbo{font-size:clamp(19px,1.9vw,23px);font-weight:800;color:var(--acento);line-height:1.15}
   .dorso .verbo{color:var(--amarillo)}
-  .txt{font-size:clamp(16.5px,1.6vw,20px);line-height:1.42}
+  .txt{font-size:clamp(16px,1.6vw,20px);line-height:1.4}
   .txt b{font-weight:800}
   .frase{display:block;background:var(--turq-claro);border-left:5px solid var(--acento);border-radius:8px;
          padding:7px 10px;margin-top:8px;font-weight:600;line-height:1.35}
@@ -50,7 +50,7 @@
   .pie{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.3vw,16px);font-weight:700;color:var(--acento)}
   .dorso .pie{color:var(--turquesa)}
   .pie svg{width:20px;height:20px;flex:0 0 auto}
-  @media (max-width:700px){
+  @media (max-width:540px){
     .app{height:auto;overflow:visible}
     .fila{grid-template-columns:1fr}
     .carta{min-height:330px}
@@ -61,7 +61,6 @@
 <body>
 <main class="app">
   <div class="top">
-    <h1>Cantidades y porcentajes</h1>
     <p class="ayuda">En parejas, resuelvan las tarjetas en orden. <b>Tóquenlas para darlas vuelta</b> y comprobar.</p>
   </div>
 
@@ -71,7 +70,7 @@
         <div class="cara frente">
           <div class="cab"><span class="num">1</span><span class="verbo">Localicen</span></div>
           <p class="txt">En la tabla “Población según lugar de nacimiento”, busquen <b>el total</b> y la cantidad de personas <b>nacidas en otro país</b>.</p>
-          <p class="txt">Con ayuda del docente, identifiquen qué población representa el 100&nbsp;% y a qué grupo corresponde el 13,5&nbsp;%.</p>
+          <p class="txt">Con ayuda del docente, identifiquen qué representa el 100&nbsp;% y a qué grupo corresponde el 13,5&nbsp;%.</p>
           <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para comprobar</p>
         </div>
         <div class="cara dorso">
