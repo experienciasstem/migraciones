@@ -107,7 +107,7 @@
       <div class="contador"><span id="contador" aria-live="polite">Países seleccionados: 0 de 3</span>
         <span class="fichas" aria-hidden="true"><i class="ficha"></i><i class="ficha"></i><i class="ficha"></i></span></div>
       <p class="elegidos" id="elegidos"></p>
-      <p class="ayuda" id="ayuda">Hacé clic o tocá un país para seleccionarlo. Para desmarcarlo, volvé a tocarlo.</p>
+      <p class="ayuda" id="ayuda">Hagan clic o toquen un país para seleccionarlo. Para desmarcarlo, vuelvan a tocarlo.</p>
     </div>
     <div id="devolucion" class="devolucion" role="status" hidden></div>
     <div id="referencias" class="referencias" hidden>
@@ -221,7 +221,7 @@ $("btnComprobar").onclick = () => {
   }
   resuelto = true; SONIDO.bien();
   svg.classList.add("bloqueado");
-  mostrar("bien", "¡Correcto!", "Estos son los tres países de nacimiento con mayor cantidad de residentes en la Ciudad de Buenos Aires entre los países incluidos en la tabla.");
+  mostrar("bien", "", "Estos son los tres países de nacimiento con mayor cantidad de residentes en la Ciudad de Buenos Aires entre los países incluidos en la tabla.");
   dibujarResultado();
   actualizar();
 };
