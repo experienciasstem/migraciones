@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantidades y porcentajes</title>
+<style>
+  :root{
+    --acento:#035C80; --navy:#1D3343; --amarillo:#FFCD02; --turquesa:#8DE2D6; --turq-claro:#E6F7F4;
+    --fondo:#F4F7F8; --linea:#D9E2E6; --suave:#5A6B76; --oro-claro:#FFF6D6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent}
+  body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy)}
+  .app{position:relative;height:100vh;min-height:440px;background:var(--fondo);border-radius:14px;padding:20px 18px 16px;
+       display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  .app::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;border-radius:14px 14px 0 0;
+    background:linear-gradient(90deg,#66727B 0 33.3%,var(--acento) 33.3% 66.6%,var(--amarillo) 66.6%)}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font-size:clamp(22px,2.4vw,28px);font-weight:800}
+  .ayuda{font-size:clamp(15px,1.55vw,18px);color:var(--suave)}
+  .ayuda b{color:var(--acento)}
+  .fila{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .carta{position:relative;border:none;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;
+         perspective:1400px;min-height:0;border-radius:16px}
+  .carta:focus-visible{outline:4px solid var(--turquesa);outline-offset:3px}
+  .giro{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+  .carta[aria-pressed="true"] .giro{transform:rotateY(180deg)}
+  .cara{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+        display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px;overflow:hidden}
+  .frente{background:#fff;border:2px solid var(--linea);box-shadow:0 3px 10px rgba(29,51,67,.08)}
+  .carta:hover .frente{border-color:var(--acento)}
+  .dorso{transform:rotateY(180deg);background:var(--navy);color:#fff;
+         background-image:radial-gradient(circle,rgba(141,226,214,.16) 1.3px,transparent 1.5px);background-size:18px 18px}
+  .cab{display:flex;align-items:center;gap:10px}
+  .num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--amarillo);color:var(--navy);
+       display:grid;place-items:center;font-weight:800;font-size:20px}
+  .verbo{font-size:clamp(19px,1.9vw,23px);font-weight:800;color:var(--acento);line-height:1.15}
+  .dorso .verbo{color:var(--amarillo)}
+  .txt{font-size:clamp(16.5px,1.6vw,20px);line-height:1.42}
+  .txt b{font-weight:800}
+  .frase{display:block;background:var(--turq-claro);border-left:5px solid var(--acento);border-radius:8px;
+         padding:7px 10px;margin-top:8px;font-weight:600;line-height:1.35}
+  .frase i{font-style:normal;font-weight:800;color:var(--acento);margin-right:4px}
+  .dorso .frase{background:rgba(255,255,255,.1);border-left-color:var(--amarillo)}
+  .dorso .frase i{color:var(--amarillo)}
+  .dato{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .dato span{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;font-size:clamp(15.5px,1.5vw,18.5px);line-height:1.35}
+  .dato strong{font-size:clamp(20px,2vw,25px);color:var(--amarillo);margin-right:6px}
+  .pie{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.3vw,16px);font-weight:700;color:var(--acento)}
+  .dorso .pie{color:var(--turquesa)}
+  .pie svg{width:20px;height:20px;flex:0 0 auto}
+  @media (max-width:700px){
+    .app{height:auto;overflow:visible}
+    .fila{grid-template-columns:1fr}
+    .carta{min-height:330px}
+  }
+  @media (prefers-reduced-motion: reduce){ .giro{transition:none} }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <h1>Cantidades y porcentajes</h1>
+    <p class="ayuda">En parejas, resuelvan las tarjetas en orden. <b>Tóquenlas para darlas vuelta</b> y comprobar.</p>
+  </div>
+
+  <div class="fila">
+    <button class="carta" type="button" aria-pressed="false" aria-label="Tarjeta 1: Localicen. Tocar para dar vuelta.">
+      <div class="giro">
+        <div class="cara frente">
+          <div class="cab"><span class="num">1</span><span class="verbo">Localicen</span></div>
+          <p class="txt">En la tabla “Población según lugar de nacimiento”, busquen <b>el total</b> y la cantidad de personas <b>nacidas en otro país</b>.</p>
+          <p class="txt">Con ayuda del docente, identifiquen qué población representa el 100&nbsp;% y a qué grupo corresponde el 13,5&nbsp;%.</p>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para comprobar</p>
+        </div>
+        <div class="cara dorso">
+          <div class="cab"><span class="num">1</span><span class="verbo">Para comprobar</span></div>
+          <div class="dato">
+            <span><strong>3.095.454</strong>es el total: el 100&nbsp;%. Son las personas censadas en casas y departamentos.</span>
+            <span><strong>419.091</strong>nacieron en otro país: son el 13,5&nbsp;% de ese total.</span>
+          </div>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para volver</p>
+        </div>
+      </div>
+    </button>
+
+    <button class="carta" type="button" aria-pressed="false" aria-label="Tarjeta 2: Revisen. Tocar para dar vuelta.">
+      <div class="giro">
+        <div class="cara frente">
+          <div class="cab"><span class="num">2</span><span class="verbo">Revisen</span></div>
+          <p class="txt">Lean estas dos maneras de comunicar el dato:
+            <span class="frase"><i>A</i>“El 13,5&nbsp;% de los habitantes de la Ciudad nació en otro país”.</span>
+            <span class="frase"><i>B</i>“El 13,5&nbsp;% de los habitantes de la Ciudad llegó a la Argentina en 2022”.</span>
+          </p>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para ver una pista</p>
+        </div>
+        <div class="cara dorso">
+          <div class="cab"><span class="num">2</span><span class="verbo">Una pista</span></div>
+          <p class="txt">Vuelvan a mirar la tabla. ¿Qué información da sobre cada persona: <b>dónde nació</b> o <b>cuándo llegó</b>?</p>
+          <p class="txt">2022 es el año en que se hizo el censo.</p>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para volver</p>
+        </div>
+      </div>
+    </button>
+
+    <button class="carta" type="button" aria-pressed="false" aria-label="Tarjeta 3: Decidan y corrijan. Tocar para dar vuelta.">
+      <div class="giro">
+        <div class="cara frente">
+          <div class="cab"><span class="num">3</span><span class="verbo">Decidan y corrijan</span></div>
+          <p class="txt">¿Cuál de las dos frases está <b>respaldada por la tabla</b>?</p>
+          <p class="txt">Corrijan la otra en sus carpetas y compartan qué cambiaron y por qué.</p>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para comprobar</p>
+        </div>
+        <div class="cara dorso">
+          <div class="cab"><span class="num">3</span><span class="verbo">Para comprobar</span></div>
+          <p class="txt"><b>La A</b> está respaldada: la tabla cuenta dónde nació cada persona.</p>
+          <p class="txt"><b>La B</b> no: la tabla no dice en qué año llegaron. Una corrección posible:
+            <span class="frase">“En 2022, el 13,5&nbsp;% de los habitantes de la Ciudad había nacido en otro país”.</span>
+          </p>
+          <p class="pie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Toquen para volver</p>
+        </div>
+      </div>
+    </button>
+  </div>
+</main>
+<script>
+  document.querySelectorAll(".carta").forEach(c => c.addEventListener("click", () => {
+    const on = c.getAttribute("aria-pressed") !== "true";
+    c.setAttribute("aria-pressed", on);
+  }));
+</script>
+</body>
+</html>
