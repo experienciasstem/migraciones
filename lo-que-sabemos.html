@@ -107,7 +107,7 @@
   <header class="top">
     <button class="sonido" id="btnSonido" aria-pressed="true" title="Sonido activado" aria-label="Sonido activado">🔊</button>
     <h1>¿Lo <span>sabemos</span> o no?</h1>
-    <p>Leé cada afirmación sobre Joseph Atanasio y decidí si la investigación la confirma o no.</p>
+    <p>Lean cada afirmación sobre Joseph Atanasio y decidan si la investigación la confirma o no.</p>
   </header>
 
   <div class="progreso"><span id="txtProg"></span><div class="puntos" id="puntos" aria-hidden="true"></div></div>
@@ -158,7 +158,7 @@ const SITUACIONES = [
     d:"La documentación conservada no permite conocer con certeza el resultado del proceso." }
 ];
 const NOMBRE = { si:"Se sabe: está documentado", no:"No se sabe: las fuentes no lo confirman" };
-const PISTA = "Pensá en lo que escuchaste: ¿el audio lo cuenta como un hecho documentado, o es algo que podríamos suponer pero que la investigación no confirma?";
+const PISTA = "Piensen en lo que escucharon: ¿el audio lo cuenta como un hecho documentado, o es algo que podríamos suponer pero que la investigación no confirma?";
 const $ = id => document.getElementById(id);
 
 /* Sonidos generados (sin archivos) */
@@ -203,7 +203,7 @@ function mostrar(){
   ops.forEach(o => { o.disabled = false; o.className = "op " + o.dataset.r; });
   $("devolucion").hidden = true;
   $("btnSiguiente").hidden = true;
-  $("estado").textContent = "Elegí una opción.";
+  $("estado").textContent = "Elijan una opción.";
 }
 
 ops.forEach(o => o.addEventListener("click", () => responder(o)));
@@ -216,14 +216,14 @@ function responder(o){
     SONIDO.bien();
     marcarFin(o, true);
     dev.className = "devolucion bien";
-    dev.innerHTML = `<b>¡Correcto! ${NOMBRE[s.r]}.</b>${s.d}`;
+    dev.innerHTML = `<b>${NOMBRE[s.r]}.</b>${s.d}`;
     resultados[i] = intentos === 1;
   } else if (false){
     SONIDO.mal();
     o.disabled = true; o.classList.add("elegida-mal");
     dev.className = "devolucion pista";
-    dev.innerHTML = `<b>Todavía no. Probá otra vez.</b>${PISTA}`;
-    $("estado").textContent = "Tenés un intento más.";
+    dev.innerHTML = `<b>Revisen la afirmación y vuelvan a intentarlo.</b>${PISTA}`;
+    $("estado").textContent = "Tienen un intento más.";
   } else {
     SONIDO.mal();
     marcarFin(o, false);
@@ -259,7 +259,7 @@ $("btnSiguiente").onclick = () => {
 
 function resumen(){
   const n = resultados.filter(Boolean).length;
-  $("finSub").textContent = `Acertaste ${n} de ${SITUACIONES.length}.`;
+  $("finSub").textContent = `Respondieron ${n} de ${SITUACIONES.length} afirmaciones en el primer intento.`;
   ["si","no"].forEach(c => {
     $("g-"+c).innerHTML = SITUACIONES.filter(x => x.r === c).map(x => `<li><i>${x.t}</i> ${x.d}</li>`).join("");
   });
