@@ -128,6 +128,33 @@
     .devolucion{font-size:12.5px;padding:8px 10px}
     .estado{font-size:12px} .btn{padding:8px 13px;font-size:13px}
   }
+
+  /* v3: letra grande que acompaña el ancho y sin espacios vacíos */
+  .app{gap:8px;padding-top:18px}
+  .top h1{font-size:clamp(24px,2.3vw,30px)} .top p{font-size:clamp(17px,1.6vw,21px);line-height:1.3}
+  .progreso{font-size:clamp(15px,1.3vw,18px)}
+  .situacion{font-size:clamp(22px,2.3vw,29px);padding:12px 20px;line-height:1.35}
+  .op{font-size:clamp(17px,1.75vw,22px);padding:11px 10px}
+  .devolucion{font-size:clamp(17px,1.65vw,22px);line-height:1.38} .devolucion b{font-size:clamp(17.5px,1.7vw,22.5px)}
+  .estado{font-size:clamp(16px,1.4vw,19px)} .btn{font-size:clamp(16px,1.5vw,20px)}
+  .final h2{font-size:clamp(21px,2vw,27px)} .final .sub{font-size:clamp(15px,1.4vw,18px)}
+  .grupo{font-size:clamp(14px,1.4vw,17.5px);line-height:1.33} .grupo b{font-size:clamp(16px,1.55vw,19.5px)}
+  .cierre{font-size:clamp(14.5px,1.35vw,17.5px)}
+  .espacio{display:none}
+  .resultado{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
+  .resultado.con-extra{grid-template-columns:1fr auto}
+  .resultado .devolucion{align-self:stretch;overflow:hidden;
+    background-image:radial-gradient(circle,rgba(22,135,95,.10) 1.3px,transparent 1.5px);background-size:16px 16px}
+  .guia{flex:1 1 auto;min-height:0;display:flex;align-items:center;gap:22px;padding:14px 28px;border-radius:14px;border:1.5px dashed #BFD3DB;overflow:hidden;
+        background:radial-gradient(circle,rgba(3,92,128,.12) 1.3px,transparent 1.5px) 0 0/18px 18px,#fff;color:var(--navy);font-size:clamp(18px,1.75vw,23px);line-height:1.4}
+  .guia svg{flex:0 0 auto;width:clamp(52px,6vw,84px);height:auto}
+  .guia b{color:var(--acento)}
+  .situacion{font-size:clamp(23px,2.5vw,31px)}
+  .resultado.con-extra{grid-template-columns:1fr 1fr}
+  .ficha{display:flex;flex-direction:column;justify-content:center;min-height:0;
+         background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(201,185,143,.28) 27px 28px),#FBF7EC}
+  .ficha q{font-size:clamp(17px,1.75vw,23px)} .ficha .etq{font-size:clamp(12.5px,1.1vw,15px)}
+  @media (max-width:560px){ .guia svg{display:none} }
 </style>
 </head>
 <body>
@@ -151,6 +178,7 @@
     <div class="devolucion" id="devolucion" role="status" hidden></div>
     <div class="ficha" id="ficha" hidden><span class="sello" id="sello"></span><span class="etq">Lo que dice el audio</span><q id="cita"></q></div>
   </div>
+  <div class="guia" id="guia"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#FBF7EC"/><rect x="18" y="14" width="34" height="44" rx="4" fill="#fff" stroke="#1D3343" stroke-width="2.5"/><path d="M25 25h20M25 32h20M25 39h12" stroke="#C9B98F" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="11" fill="#E6F7F4" stroke="#035C80" stroke-width="3.5"/><path d="M58 58l9 9" stroke="#035C80" stroke-width="5" stroke-linecap="round"/></svg><p><b>Antes de elegir, pregúntense:</b> ¿el audio lo cuenta como un hecho registrado en documentos, o es algo que podríamos suponer pero que la investigación no confirma?</p></div>
   <div class="espacio"></div>
 
   <div class="pie">
@@ -242,7 +270,7 @@ function mostrar(){
   ops.forEach(o => { o.disabled = false; o.className = "op " + o.dataset.r; });
   $("devolucion").hidden = true;
   $("ficha").hidden = true;
-  $("resultado").hidden = true;
+  $("resultado").hidden = true; $("resultado").classList.remove("con-extra"); $("guia").hidden = false;
   $("btnSiguiente").hidden = true;
   $("estado").textContent = "Elijan una opción.";
 }
@@ -273,7 +301,7 @@ function responder(o){
     resultados[i] = false;
   }
   dev.hidden = false;
-  $("resultado").hidden = false;
+  $("resultado").hidden = false; $("guia").hidden = true;
 }
 
 function marcarFin(o, ok){
@@ -287,7 +315,7 @@ function marcarFin(o, ok){
   // el punto se pinta verde si la respuesta final es correcta, rojo si no
   $("puntos").children[i].className = "punto " + (ok ? "bien" : "mal");
   $("sello").className = "sello " + s.r; $("sello").textContent = s.r === "si" ? "DOCUMENTADO" : "SIN CONFIRMAR";
-  $("cita").textContent = s.ev; $("ficha").hidden = false;
+  $("cita").textContent = s.ev; $("ficha").hidden = false; $("resultado").classList.add("con-extra");
   const ultima = i === SITUACIONES.length - 1;
   $("btnSiguiente").textContent = ultima ? "Ver resumen" : "Siguiente";
   $("btnSiguiente").className = ultima ? "btn am" : "btn";
