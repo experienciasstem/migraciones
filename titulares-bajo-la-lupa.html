@@ -100,6 +100,25 @@
   .chip{font-size:18.5px;padding:9px 18px}
   .original{font-size:19px}
   .prev .dato{font-size:18px} .estado{font-size:18px}
+  /* v4: elegir noticia en lista + detalle, entra en 620 px */
+  #vElegir:not([hidden]){display:flex;flex-direction:column;height:calc(100vh - 44px);min-height:520px}
+  .selector{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:14px;margin-top:12px}
+  .lista{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .item{flex:1 1 0;min-height:0;font:inherit;color:inherit;text-align:left;background:#fff;border:2px solid var(--linea);border-radius:12px;
+        padding:7px 12px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+  .item:hover{border-color:var(--acento)}
+  .item .medio{font-size:13px;font-weight:800;color:var(--acento);text-transform:uppercase;letter-spacing:.05em}
+  .item .tit{font-size:clamp(15.5px,1.5vw,17px);font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item[aria-selected="true"]{border-color:var(--acento);background:var(--turq-claro);box-shadow:inset 6px 0 0 var(--acento)}
+  .item:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+  .detalle{min-height:0;overflow:auto;border:2px solid var(--acento);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;
+           background:radial-gradient(circle,rgba(3,92,128,.08) 1.3px,transparent 1.5px) 0 0/18px 18px,#fff}
+  .detalle .medio{font-size:15px;font-weight:800;color:var(--acento);text-transform:uppercase;letter-spacing:.05em}
+  .detalle .tit{font-size:clamp(20px,2.2vw,25px);line-height:1.3;margin:0}
+  .detalle .baj{font-size:clamp(17px,1.7vw,19.5px);color:#33444F;line-height:1.45}
+  .detalle .baj.sin{font-style:italic;color:var(--suave)}
+  .detalle .btn{margin-top:auto;align-self:flex-start}
+  @media (max-width:560px){ #vElegir:not([hidden]){height:auto} .selector{grid-template-columns:1fr} .item{flex:none} }
   @media (max-width:640px){ .cols{grid-template-columns:1fr} .app{padding:22px 12px 14px} }
   @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
 </style>
@@ -110,8 +129,8 @@
   <!-- 1. Elegir noticia -->
   <section id="vElegir">
     <h1>Titulares bajo la lupa</h1>
-    <p class="sub">Lean los titulares y las bajadas. Elijan una de las cinco noticias para trabajar en equipo: en el paso siguiente van a poder leer un fragmento y reformularla.</p>
-    <div class="grilla" id="grilla"></div>
+    <p class="sub">Toquen cada noticia para leer su titular y su bajada. Después, elijan una para trabajar en equipo.</p>
+    <div class="selector"><div class="lista" id="grilla" role="listbox" aria-label="Noticias"></div><div class="detalle" id="detalle" aria-live="polite"></div></div>
   </section>
 
   <!-- 2. Espacio de trabajo -->
@@ -625,10 +644,19 @@ let datos = {};               // {parte:{reform, just}}
 let confirmado = false;
 
 /* ---------- 1. Elegir ---------- */
+let vista = 0;
+function verNoticia(i){
+  vista = i; const n = NOTICIAS[i];
+  document.querySelectorAll("#grilla .item").forEach((b,k) => b.setAttribute("aria-selected", k === i));
+  $("detalle").innerHTML = '<span class="medio">'+esc(n.medio)+' · '+esc(n.fecha)+'</span><h2 class="tit">'+esc(n.titular)+'</h2>'+
+    (n.bajada ? '<p class="baj">'+esc(n.bajada)+'</p>' : '<p class="baj sin">Esta noticia no tiene bajada.</p>')+
+    '<button class="btn am" type="button" id="btnElegir">Elegir esta noticia →</button>';
+  $("btnElegir").onclick = () => elegir(vista);
+}
 $("grilla").innerHTML = NOTICIAS.map((n,i) =>
-  '<button class="card" type="button" data-i="'+i+'" aria-label="Elegir la noticia de '+esc(n.medio)+': '+esc(n.titular)+'">'+
-  '<span class="medio">'+esc(n.medio)+'</span><span class="tit">'+esc(n.titular)+'</span>'+(n.bajada?'<span class="baj">'+esc(n.bajada)+'</span>':'')+'<span class="fecha">'+esc(n.fecha)+'</span><span class="ver">Elegir esta noticia →</span></button>').join("");
-$("grilla").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) elegir(+c.dataset.i); });
+  '<button class="item" type="button" role="option" aria-selected="false" data-i="'+i+'"><span class="medio">'+esc(n.medio)+'</span><span class="tit">'+esc(n.titular)+'</span></button>').join("");
+$("grilla").addEventListener("click", e => { const c = e.target.closest(".item"); if (c) verNoticia(+c.dataset.i); });
+verNoticia(0);
 
 function mostrar(v){ ["vElegir","vTrabajo","vPrevia"].forEach(id => $(id).hidden = id !== v); try{ window.scrollTo({top:0}); }catch(e){} }
 
