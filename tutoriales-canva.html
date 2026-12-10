@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoriales de Canva</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1d3343;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 6px 10px}
+.tabs button{font:inherit;font-size:15px;border:2px solid #8de2d6;background:#fff;color:#1d3343;border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.1}
+.tabs button b{color:#035c80;margin-right:4px}
+.tabs button[aria-selected=true]{background:#1d3343;border-color:#1d3343;color:#fff}
+.tabs button[aria-selected=true] b{color:#ffcd02}
+.tabs button:focus-visible{outline:3px solid #ffcd02;outline-offset:2px}
+.frame{height:calc(100vh - var(--t,110px));max-width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(29,51,67,.18)}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="frame"><iframe id="fr" allowfullscreen allow="fullscreen" title="Tutorial de Canva"></iframe></div>
+<script>
+{
+const T=[
+['Abrimos el kit','DAHdWR_ttCw/QR1SL62JjrIdmCUkCw8Qcw'],
+['Textos','DAHdWRtqqw0/kNtGQ1NKRZ1gp7GYqJ063g'],
+['Imágenes','DAHdWecun6k/gjs0KLephVmA7QQHF-BHFg'],
+['Video','DAHdWT1DAiA/3i_oyrBjFQh86vz_h4ZVLA'],
+['Audio','DAHdWXN3Pt0/n0x7VKophjkx0vHLcTF5jw'],
+['Narración','DAHdWV2jW9Q/kaebn0xvEygKxsTidin7yg'],
+['Transiciones','DAHdWqMBARQ/InUtbDleWWVYs-LXpRZ8_A'],
+['Revisamos','DAHdWb3_MBY/9DzI-trMDW8T3oOeJXbk4Q'],
+['Descargamos','DAHdWVOK9Iw/BjYu8QT9ba1TkPxfBbM_Yg']];
+const tabs=document.getElementById('tabs'),fr=document.getElementById('fr');
+function show(i){[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));fr.src='https://www.canva.com/design/'+T[i][1]+'/view?embed';fr.title='Tutorial '+(i+1)+': '+T[i][0]}
+T.forEach((t,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>';b.append(t[0]);b.onclick=()=>show(i);tabs.append(b)});
+function fit(){document.documentElement.style.setProperty('--t',(tabs.offsetHeight+6)+'px')}
+addEventListener('resize',fit);fit();show(0);
+}
+</script>
+</body>
+</html>
