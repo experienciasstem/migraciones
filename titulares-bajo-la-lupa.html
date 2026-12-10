@@ -83,6 +83,23 @@
   .estado{font-weight:700;font-size:16px}
   .estado.ok{color:var(--ok)}
 
+  /* v3: letra más grande para estudiantes adultos */
+  body{font-size:19px}
+  h1{font-size:30px} h2{font-size:23px} h3{font-size:20px}
+  .sub{font-size:18.5px;line-height:1.45}
+  .etq{font-size:15px}
+  .btn{font-size:18.5px;min-height:48px;padding:11px 22px}
+  .aviso{font-size:18px}
+  .card{min-height:280px}
+  .card .medio{font-size:15px} .card .tit{font-size:20.5px} .card .fecha{font-size:15.5px}
+  .card .baj{font-size:17px} .card .ver{font-size:17px}
+  .noticia .tit{font-size:25px} .noticia .baj{font-size:20px} .noticia .cuerpo{font-size:19px;line-height:1.5}
+  .noticia a{font-size:17px}
+  label.campo{font-size:18px}
+  input[type=text],textarea{font-size:19px}
+  .chip{font-size:18.5px;padding:9px 18px}
+  .original{font-size:19px}
+  .prev .dato{font-size:18px} .estado{font-size:18px}
   @media (max-width:640px){ .cols{grid-template-columns:1fr} .app{padding:22px 12px 14px} }
   @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
 </style>
@@ -145,7 +162,7 @@
       <button class="btn am" id="btnPDF" type="button" disabled>Descargar PDF</button>
       <span class="estado" id="estado" aria-live="polite"></span>
     </div>
-    <div class="aviso ok" id="avisoFinal" hidden role="status">Compartan el PDF en la sección “Titulares” del muro digital o de la carpeta compartida que indique el docente.</div>
+    <div class="aviso ok" id="avisoFinal" hidden role="status">Compartan el PDF en la carpeta compartida del curso.</div>
   </section>
 </main>
 
