@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Así se completa una escena</title>
+<style>
+  :root{
+    --acento:#035C80; --navy:#1D3343; --amarillo:#FFCD02; --turquesa:#8DE2D6; --turq-claro:#E6F7F4;
+    --fondo:#F4F7F8; --linea:#D9E2E6; --suave:#5A6B76; --crema:#FDF6DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent}
+  body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy)}
+  .app{position:relative;height:100vh;min-height:480px;background:var(--fondo);border-radius:14px;padding:18px 16px 14px;
+       display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .app::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;border-radius:14px 14px 0 0;
+    background:linear-gradient(90deg,#66727B 0 33.3%,var(--acento) 33.3% 66.6%,var(--amarillo) 66.6%)}
+  .top{display:flex;align-items:baseline;gap:10px 16px;flex-wrap:wrap}
+  .volanta{font-size:clamp(14px,1.3vw,16px);font-weight:800;color:var(--acento);text-transform:uppercase;letter-spacing:.06em}
+  .ayuda{font-size:clamp(15.5px,1.5vw,18px);color:var(--suave)}
+  .ayuda b{color:var(--navy)}
+  .plus{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--amarillo);color:var(--navy);font-weight:800;vertical-align:-.15em}
+  .fila{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,12px)}
+  .carta{position:relative;perspective:1400px;min-height:0}
+  .giro{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+  .carta.abierta .giro{transform:rotateY(180deg)}
+  .cara{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+        display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--navy)}
+  .cab{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:8px 8px 8px 14px;min-height:52px}
+  .cab h2{flex:1;font-size:clamp(15.5px,1.55vw,19px);font-weight:800;line-height:1.2}
+  .btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:none;background:var(--amarillo);color:var(--navy);
+       font:inherit;font-size:26px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;
+       box-shadow:0 0 0 4px rgba(255,205,2,.25)}
+  .btn:hover{transform:scale(1.06)} .btn:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+  .cuerpo{flex:1;min-height:0;padding:10px 14px;font-size:clamp(15.5px,1.65vw,20px);line-height:1.4;overflow:auto}
+  .frente .cuerpo{background:var(--crema)}
+  .cuerpo p+p{margin-top:6px}
+  .cuerpo .rot{display:block;font-weight:800;color:#2E7D74}
+  .cuerpo b{font-weight:800}
+  .dorso{transform:rotateY(180deg);border-color:var(--acento)}
+  .carta.abierta .frente,.carta:not(.abierta) .dorso{pointer-events:none}
+  .dorso .cab{background:var(--acento)}
+  .dorso .cuerpo{font-size:clamp(15px,1.5vw,18.5px);background:var(--turq-claro);
+    background-image:radial-gradient(circle,rgba(3,92,128,.10) 1.3px,transparent 1.5px);background-size:18px 18px}
+  .dorso .etq{display:block;font-size:clamp(12.5px,1.1vw,14px);font-weight:800;color:var(--acento);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .ancha{grid-column:span 2}
+  @media (max-width:560px){
+    .app{height:auto;overflow:visible}
+    .fila{grid-template-columns:1fr;grid-template-rows:none}
+    .carta{min-height:220px} .ancha{grid-column:auto}
+  }
+  @media (prefers-reduced-motion: reduce){ .giro{transition:none} }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <span class="volanta">Escena de ejemplo</span>
+    <p class="ayuda">Toquen el <span class="plus" aria-hidden="true">+</span> de cada columna para ver <b>qué tienen que escribir</b> en ella.</p>
+  </div>
+  <div class="fila" id="fila"></div>
+</main>
+<script>
+const COLUMNAS = [
+  { t:"Escena", ej:'<p><b>3. Lo que cuentan los números</b></p>',
+    ex:"El número y el nombre de la escena, tal como figuran en la lista de escenas que armaron." },
+  { t:"Qué se ve", ej:'<p>Gráfico de barras del equipo: población de la Ciudad según lugar de nacimiento.</p><p>Texto en pantalla: “Censo 2022”.</p>',
+    ex:"Las imágenes, gráficos, fotos o videos que aparecen en pantalla, y los textos que se leen. Por ejemplo, su gráfico del Desafío 3." },
+  { t:"Qué se escucha", ancha:true, ej:'<p><span class="rot">Narración del equipo:</span>“Según el Censo 2022, el 13,5&nbsp;% de quienes viven en la Ciudad nació en otro país. Entre los países de la tabla, Venezuela, Paraguay y Bolivia son los que tienen más residentes. Los números muestran cuántos son, pero no cuentan sus historias.”</p>',
+    ex:"Una narración escrita y grabada por el equipo, o un fragmento de una entrevista. Indiquen siempre cuál de las dos es: así se distinguen las voces de las personas entrevistadas de las explicaciones del equipo." },
+  { t:"Fuente y página o minuto", ancha:true, ej:'<p>INDEC, Censo 2022, cuadros 1.1 y 1.2, páginas 30 y 31.</p>',
+    ex:"De dónde sale la información. Si es un texto escrito, anoten la página. Si es una entrevista, anoten en qué minuto empieza y termina el fragmento. Por ejemplo: “Entrevista a Rosa, min 03:15 a 03:40”." },
+  { t:"Duración aproximada", ej:'<p><b>30 segundos</b></p>',
+    ex:"Cuántos segundos dura la escena. Sumando todas, el microdocumental dura de 3 a 5 minutos." },
+  { t:"Responsable", ej:'<p>Sofía: narración.</p><p>Martín: gráfico.</p>',
+    ex:"Quién se ocupa de cada tarea: buscar imágenes, grabar la narración, recortar la entrevista o editar." }
+];
+/* grilla de 4 columnas: Escena, Qué se ve, Qué se escucha (doble) / Fuente (doble), Duración, Responsable */
+const ORDEN = [0,1,2,3,4,5];
+const fila = document.getElementById("fila");
+fila.innerHTML = ORDEN.map(i => {
+  const c = COLUMNAS[i];
+  return '<div class="carta'+(c.ancha?' ancha':'')+'" data-i="'+i+'"><div class="giro">'+
+    '<section class="cara frente"><div class="cab"><h2>'+c.t+'</h2><button class="btn" type="button" aria-expanded="false" aria-label="Ver qué va en la columna '+c.t+'">+</button></div><div class="cuerpo">'+c.ej+'</div></section>'+
+    '<section class="cara dorso" aria-hidden="true"><div class="cab"><h2>'+c.t+'</h2><button class="btn" type="button" aria-label="Volver al ejemplo" tabindex="-1">×</button></div><div class="cuerpo"><span class="etq">Qué va en esta columna</span>'+c.ex+'</div></section>'+
+    '</div></div>';
+}).join("");
+fila.addEventListener("click", e => {
+  const b = e.target.closest(".btn"); if (!b) return;
+  const carta = b.closest(".carta"); const abierta = !carta.classList.contains("abierta");
+  carta.classList.toggle("abierta", abierta);
+  const [f, d] = carta.querySelectorAll(".cara");
+  f.setAttribute("aria-hidden", abierta); d.setAttribute("aria-hidden", !abierta);
+  f.querySelector(".btn").tabIndex = abierta ? -1 : 0; d.querySelector(".btn").tabIndex = abierta ? 0 : -1;
+  f.querySelector(".btn").setAttribute("aria-expanded", abierta);
+  (abierta ? d : f).querySelector(".btn").focus();
+});
+</script>
+</body>
+</html>
