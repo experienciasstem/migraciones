@@ -106,7 +106,7 @@
   <header class="top">
     <button class="sonido" id="btnSonido" aria-pressed="true" title="Sonido activado" aria-label="Sonido activado">🔊</button>
     <h1>¿Es una <span>migración</span>?</h1>
-    <p>Leé cada situación y elegí: migración interna, migración internacional o no es una migración.</p>
+    <p>Lean cada situación y elijan: migración interna, migración internacional o no es una migración.</p>
   </header>
 
   <div class="progreso"><span id="txtProg"></span><div class="puntos" id="puntos" aria-hidden="true"></div></div>
@@ -157,7 +157,7 @@ const SITUACIONES = [
     d:"Es un desplazamiento internacional forzado que se diferencia de las migraciones realizadas por decisión propia." }
 ];
 const NOMBRE = { interna:"Migración interna", internacional:"Migración internacional", no:"No es una migración" };
-const PISTA = "Volvé a leer la situación: ¿la persona cambia su lugar de residencia? Si lo cambia, ¿es dentro del mismo país o de un país a otro?";
+const PISTA = "Vuelvan a leer la situación: ¿la persona cambia su lugar de residencia? Si lo cambia, ¿es dentro del mismo país o de un país a otro?";
 const $ = id => document.getElementById(id);
 
 /* Sonidos generados (sin archivos) */
@@ -202,7 +202,7 @@ function mostrar(){
   ops.forEach(o => { o.disabled = false; o.className = "op " + o.dataset.r; });
   $("devolucion").hidden = true;
   $("btnSiguiente").hidden = true;
-  $("estado").textContent = "Elegí una opción.";
+  $("estado").textContent = "Elijan una opción.";
 }
 
 ops.forEach(o => o.addEventListener("click", () => responder(o)));
@@ -215,14 +215,14 @@ function responder(o){
     SONIDO.bien();
     marcarFin(o, true);
     dev.className = "devolucion bien";
-    dev.innerHTML = `<b>¡Correcto! ${NOMBRE[s.r]}.</b>${s.d}`;
+    dev.innerHTML = `<b>${NOMBRE[s.r]}.</b>${s.d}`;
     resultados[i] = intentos === 1;
   } else if (intentos === 1){
     SONIDO.mal();
     o.disabled = true; o.classList.add("elegida-mal");
     dev.className = "devolucion pista";
-    dev.innerHTML = `<b>Todavía no. Probá otra vez.</b>${PISTA}`;
-    $("estado").textContent = "Tenés un intento más.";
+    dev.innerHTML = `<b>Revisen la situación y vuelvan a intentarlo.</b>${PISTA}`;
+    $("estado").textContent = "Tienen un intento más.";
   } else {
     SONIDO.mal();
     marcarFin(o, false);
@@ -258,7 +258,7 @@ $("btnSiguiente").onclick = () => {
 
 function resumen(){
   const n = resultados.filter(Boolean).length;
-  $("finSub").textContent = `Acertaste ${n} de ${SITUACIONES.length} en el primer intento.`;
+  $("finSub").textContent = `Respondieron ${n} de ${SITUACIONES.length} situaciones en el primer intento.`;
   ["interna","internacional","no"].forEach(c => {
     $("g-"+c).innerHTML = SITUACIONES.filter(x => x.r === c).map(x => `<li><i>${x.t}</i> ${x.d}</li>`).join("");
   });
