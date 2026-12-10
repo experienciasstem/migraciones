@@ -63,9 +63,9 @@
 
 
   /* Resultado: devolución + mapa */
-  .resultado{flex:0 0 auto;display:grid;grid-template-columns:1fr 350px;gap:12px;align-items:stretch}
+  .resultado{flex:0 0 auto;display:grid;grid-template-columns:1fr 330px;gap:12px;align-items:stretch}
   .resultado .devolucion{align-self:start}
-  .mapa{height:187px;border-radius:12px;overflow:hidden;background:#E4EFF4;border:1.5px solid var(--linea);animation:fundido .35s ease}
+  .mapa{height:160px;border-radius:12px;overflow:hidden;background:#E4EFF4;border:1.5px solid var(--linea);animation:fundido .35s ease}
   .mapa svg{display:block;width:100%;height:100%}
   .mapa .pais{fill:#F3F6F7;stroke:#C5D3D9;stroke-width:.5}
   .mapa .hl{fill:#E6F7F4;stroke:#5FBFB2;stroke-width:.8}
@@ -117,6 +117,18 @@
   .cierre b{color:var(--acento)}
   .final .acciones{display:flex;justify-content:center;gap:10px}
 
+
+  /* Letra más grande (lectura cómoda para personas adultas) */
+  .top h1{font-size:23px} .top p{font-size:16.5px;line-height:1.35}
+  .progreso{font-size:15px}
+  .situacion{font-size:21px;line-height:1.4;min-height:0}
+  .op{font-size:17px;padding:13px 12px}
+  .devolucion{font-size:16px;line-height:1.4} .devolucion b{font-size:16.5px}
+  .estado{font-size:15.5px} .btn{font-size:16px;padding:10px 22px}
+  .final h2{font-size:21px} .final .sub{font-size:15px}
+  .grupo{font-size:14.5px;line-height:1.38} .grupo b{font-size:16px}
+  .cierre{font-size:15px;line-height:1.42}
+  @media (max-width:900px){ .situacion{font-size:19px} .op{font-size:15.5px} .grupo{font-size:13px} .mapa{height:140px} }
   @media (max-width:560px){
     .app{padding:16px 10px 10px;gap:8px}
     .top h1{font-size:16px} .top p{font-size:12px}
